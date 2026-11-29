@@ -248,6 +248,8 @@ From the SSH shell, unlock the root partition and resume boot:
 cryptroot-unlock
 ```
 
+To unlock automatically, see [client configuration](README.md#client-configuration).
+
 ## Resources
 
 - https://tailscale.com/docs/features/access-control/auth-keys

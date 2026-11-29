@@ -229,6 +229,14 @@ echo "/REDACTED/" > /etc/dropbear/initramfs/authorized_keys
 chmod 0600 /etc/dropbear/initramfs/authorized_keys
 ```
 
+Disable password logins and port forwarding:
+
+```sh
+echo 'DROPBEAR_OPTIONS="-s -j -k"' >> /etc/dropbear/initramfs/dropbear.conf
+```
+
+Don't add `-c cryptroot-unlock`: it removes shell access. Unlock automatically from the [client](#client-configuration) instead.
+
 ### Tailscale support
 
 This step is optional. If you want the Raspberry Pi to be decryptable over your tailnet, follow the dedicated guide:
@@ -385,9 +393,9 @@ Finally, reboot the system one last time for good measure:
 reboot
 ```
 
-## Avoiding SSH key collisions
+## Client configuration
 
-To avoid host key collisions you can configure a separate trusted hosts store in the `~/.ssh/config` of your client:
+To avoid host key collisions and unlock automatically, configure the `~/.ssh/config` of your client:
 
 ```ssh
 Host box
@@ -398,7 +406,11 @@ Host box-initramfs
 	Hostname 192.168.0.30
 	User root
 	UserKnownHostsFile ~/.ssh/known_hosts.initramfs
+	RemoteCommand cryptroot-unlock
+	RequestTTY yes
 ```
+
+For a shell instead, use `ssh -o RemoteCommand=none box-initramfs`.
 
 ## Resources
 
